@@ -1,13 +1,15 @@
 # flutter_autocomplete example
 
 This example app is a runnable cookbook for most package features, including
-the `0.0.11` async behavior that preserves complete remote results unless
-client-side filtering is explicitly enabled, plus expandable hidden-count
-chips that reveal all selected values without focusing the field. It also
-covers external async field patching, focused-tap popup reopening, popup
-scrolling inside parent `onDrag` scroll views, stable local-multiple popup
-behavior with `closeOnSelect: false`, custom popup row background colors,
-selected-value start adornments, and per-field input text styling.
+the `0.0.13` transient picker that reports each pick and then empties itself,
+`0.0.12` submit-driven creatable values, and the `0.0.11` async behavior that
+preserves complete remote results unless client-side filtering is explicitly
+enabled, plus expandable hidden-count chips that reveal all selected values
+without focusing the field. It also covers external async field patching,
+focused-tap popup reopening, popup scrolling inside parent `onDrag` scroll
+views, stable local-multiple popup behavior with `closeOnSelect: false`,
+custom popup row background colors, selected-value start adornments, and
+per-field input text styling.
 
 ## Run it
 
@@ -32,5 +34,6 @@ flutter run
 11. Disabled and read-only interaction-state examples.
 12. Single-select start adornment example for selected values.
 13. Per-field text styling example.
+14. Transient picker that reports each pick without retaining the selection.
 
 Main file: [`example/lib/main.dart`](lib/main.dart)

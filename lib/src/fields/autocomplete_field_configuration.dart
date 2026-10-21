@@ -64,6 +64,7 @@ class AutocompleteFieldConfiguration<T> {
     this.onValuesChanged,
     this.onSubmitted,
     this.textInputAction,
+    this.resetFormValue,
     this.singleValidator,
     this.multipleValidator,
     this.singleOnSaved,
@@ -403,6 +404,14 @@ class AutocompleteFieldConfiguration<T> {
   /// Optional keyboard action button forwarded to the internal text field.
   final TextInputAction? textInputAction;
 
+  /// Resets the hosting `FormField` value without notifying consumers.
+  ///
+  /// Supplied by the `FormField` wrappers through [copyWith] and used by
+  /// transient selection flows
+  /// (`AutocompleteBehaviorConfig.clearSelectionOnSelect`), where form state
+  /// must drop the reported pick without emitting a second selection event.
+  final VoidCallback? resetFormValue;
+
   /// Single-mode validator for form integration.
   final FormFieldValidator<T?>? singleValidator;
 
@@ -453,6 +462,7 @@ class AutocompleteFieldConfiguration<T> {
     ValueChanged<List<T>>? onValuesChanged,
     InputDecoration? decoration,
     TextStyle? textStyle,
+    VoidCallback? resetFormValue,
   }) {
     return AutocompleteFieldConfiguration._(
       selectionMode: selectionMode,
@@ -480,6 +490,7 @@ class AutocompleteFieldConfiguration<T> {
       focusNode: focusNode,
       onSubmitted: onSubmitted,
       textInputAction: textInputAction,
+      resetFormValue: resetFormValue ?? this.resetFormValue,
       value: identical(value, _unset) ? this.value : value as T?,
       values: identical(values, _unset)
           ? this.values

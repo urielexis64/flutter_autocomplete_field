@@ -446,6 +446,7 @@ class AutocompleteField<T> extends StatelessWidget {
             state.didChange(value);
             _configuration.onChanged?.call(value);
           },
+          resetFormValue: () => state.didChange(null),
           decoration: _configuration.decoration.copyWith(
             errorText: state.errorText,
           ),
@@ -695,6 +696,7 @@ class _AsyncSingleAutocompleteFormFieldState<T>
             state.didChange(value);
             widget.configuration.onChanged?.call(value);
           },
+          resetFormValue: () => state.didChange(null),
           decoration: widget.configuration.decoration.copyWith(
             errorText: state.errorText,
           ),

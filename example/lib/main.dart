@@ -86,6 +86,7 @@ class _ExampleHomePageState extends State<ExampleHomePage> {
   String? _styledFruit = 'Cherry';
   String? _patchedAsyncFruit;
   final List<String> _patchedAsyncFruits = <String>[];
+  List<String> _visitedCities = const [];
 
   String? _submittedSummary;
 
@@ -560,6 +561,51 @@ class _ExampleHomePageState extends State<ExampleHomePage> {
                     'This styles only the field text, without a local Theme wrapper.',
                 border: OutlineInputBorder(),
               ),
+            ),
+          ),
+          _SectionCard(
+            title: '14) Transient picker (selection is not retained)',
+            subtitle:
+                'Search asynchronously, act on the pick in onChanged, then the field clears itself and the popup closes, ready for the next search.',
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                AutocompleteField<String>.async(
+                  asyncConfig: AutocompleteAsyncConfig<String>(
+                    optionsBuilder: _searchCitiesAsType,
+                    debounceDuration: const Duration(milliseconds: 300),
+                    minQueryLength: 2,
+                  ),
+                  getOptionLabel: (option) => option,
+                  behaviorConfig: const AutocompleteBehaviorConfig(
+                    clearSelectionOnSelect: true,
+                  ),
+                  onChanged: (value) {
+                    if (value == null) {
+                      return;
+                    }
+                    setState(() => _visitedCities = [..._visitedCities, value]);
+                  },
+                  decoration: const InputDecoration(
+                    labelText: 'Add visited city',
+                    helperText:
+                        'Each pick is appended below and the field resets.',
+                    border: OutlineInputBorder(),
+                  ),
+                ),
+                const SizedBox(height: 12),
+                if (_visitedCities.isEmpty)
+                  const Text('No cities added yet.')
+                else
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: [
+                      for (final city in _visitedCities)
+                        Chip(label: Text(city)),
+                    ],
+                  ),
+              ],
             ),
           ),
         ],

@@ -13,6 +13,7 @@ class AutocompleteBehaviorConfig {
     this.filterSelectedOptions = false,
     this.closeOnSelect = true,
     this.clearInputOnSelect = false,
+    this.clearSelectionOnSelect = false,
     this.showOptionsOnEmptyInput = true,
     this.toggleSelectionOnTap = true,
   }) : assert(
@@ -55,6 +56,26 @@ class AutocompleteBehaviorConfig {
   ///
   /// In multiple mode this helps users continue entering additional values.
   final bool clearInputOnSelect;
+
+  /// Discards the selected value right after it is reported.
+  ///
+  /// Use this for transient pickers that dispatch each pick through
+  /// `onChanged` and must return to an empty state instead of displaying the
+  /// selected label, such as an async search that acts on the chosen option
+  /// and then resets for the next search.
+  ///
+  /// The selection callback receives the picked value; the automatic reset
+  /// emits no extra `null` notification. Form state is reset together with the
+  /// visible value, so `validator` and `onSaved` observe `null` rather than a
+  /// transient pick.
+  ///
+  /// A parent that stores the pick and re-asserts it through `value` still
+  /// wins, because external value patching takes precedence over the reset.
+  /// Act on the pick inside the selection callback instead of feeding it back.
+  ///
+  /// Applies to single-selection modes only. Multiple mode renders selections
+  /// as chips and ignores this flag.
+  final bool clearSelectionOnSelect;
 
   /// Allows showing options when the query input is empty.
   final bool showOptionsOnEmptyInput;

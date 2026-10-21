@@ -13,7 +13,7 @@ The package is built for touch/virtual-keyboard UX, chip-based multiple mode, as
 
 ```yaml
 dependencies:
-  flutter_autocomplete: ^0.0.11
+  flutter_autocomplete: ^0.0.13
 ```
 
 ```dart
@@ -33,11 +33,12 @@ AutocompleteField<String>.single(
 )
 ```
 
-## What's New In 0.0.11
+## What's New In 0.0.13
 
-- Async fields now preserve the complete `optionsBuilder` response by default, including backend filtering, ranking, and alias matches.
-- Supplying `AutocompleteFilterConfig` opts async fields into client-side filtering; `enabled: false` bypasses matching and limiting for both async and synchronous fields.
-- Tapping a collapsed `+N` hidden-count chip now reveals all selected chips without focusing the field or opening the autocomplete popup.
+- `AutocompleteBehaviorConfig.clearSelectionOnSelect` turns a single-select field into a transient picker: each pick is reported through `onChanged` and the field returns to an empty state instead of displaying the selected label. See section 17 for the full flow.
+- Selecting an option no longer reopens the popup when the selection callback pushes a route, such as a loader dialog, and that route is dismissed.
+
+Previously, in `0.0.12`: creatable fields gained submit-driven creation through the keyboard action button, and every constructor gained `textInputAction` and `onSubmitted`.
 
 ## Demo
 
@@ -413,6 +414,62 @@ AutocompleteField<String>.multiple(
 )
 ```
 
+### 17) Transient picker (do not keep the selection)
+
+Use `clearSelectionOnSelect` when the field is an action dispatcher rather than
+a value holder: search, pick, act on the pick, and leave the field empty for
+the next search.
+
+```dart
+AutocompleteField<Employee>.async(
+  asyncConfig: AutocompleteAsyncConfig<Employee>(
+    optionsBuilder: repository.searchEmployees,
+  ),
+  getOptionLabel: (employee) => employee.fullName,
+  behaviorConfig: const AutocompleteBehaviorConfig(
+    clearSelectionOnSelect: true,
+  ),
+  onChanged: (employee) {
+    if (employee == null) {
+      return;
+    }
+    setState(() => _assignees = [..._assignees, employee]);
+  },
+  decoration: const InputDecoration(
+    labelText: 'Add assignee',
+    border: OutlineInputBorder(),
+  ),
+)
+```
+
+What happens on each pick:
+
+- `onChanged` fires once with the picked option;
+- the selected value and the input text are discarded, so no label stays in the
+  field and no option renders as selected;
+- the popup closes, because `closeOnSelect` defaults to `true`;
+- form state is reset too, so `validator` and `onSaved` observe `null` instead
+  of the transient pick;
+- the reset emits no extra `onChanged(null)`, so the callback never sees a
+  spurious clear.
+
+Because nothing stays selected, the same option can be picked repeatedly. Add
+`blurOnSelect: true` to also dismiss the keyboard after each pick, or
+`closeOnSelect: false` to keep the popup open for rapid repeated picks.
+
+Running async work in `onChanged` is supported, including pushing a modal
+loader or confirmation route. Dismissing that route restores focus to the
+field, and the popup the selection closed stays closed instead of reopening.
+
+Do not feed the picked option back through `value`. A parent that stores the
+pick and re-asserts it as `value` is treated as external patching (see section
+9) and wins over the automatic reset, leaving the label in the field. Act on
+the pick inside `onChanged` and keep `value` unset, or use it only to seed an
+initial selection.
+
+The flag applies to single-selection modes (`.single` and `.async`). Multiple
+mode renders selections as chips and ignores it.
+
 ## Async behavior reference
 
 `AutocompleteAsyncConfig` gives these common patterns:
@@ -425,7 +482,7 @@ AutocompleteField<String>.multiple(
 
 ## Useful config groups
 
-- `AutocompleteBehaviorConfig`: focus/open/close/clear behavior.
+- `AutocompleteBehaviorConfig`: focus/open/close/clear behavior, including `clearSelectionOnSelect` for transient pickers that must not retain a value.
 - `AutocompleteFilterConfig`: opt into client-side matching for async fields, customize matching, or set `enabled: false` to show source options unchanged.
 - `AutocompleteSelectionConfig`: keep selected rows visible, customize selected and unselected row backgrounds, and control indicator behavior.
 - `AutocompleteChipConfig`: chip layout, fixed values, hidden count, max chip area height.
@@ -446,6 +503,7 @@ It includes:
 6. Form validation and save flows.
 7. Selected-value start adornment examples.
 8. Per-field input text styling examples.
+9. Transient picker that does not retain the selection.
 9. Disabled and read-only interaction state examples.
 
 ## Accessibility and platform scope

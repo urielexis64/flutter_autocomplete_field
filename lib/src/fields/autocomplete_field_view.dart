@@ -142,6 +142,14 @@ class _AutocompleteFieldViewState<T> extends State<AutocompleteFieldView<T>>
   /// Whether a user interaction should open the popup after focus is acquired.
   bool _pendingOpenOnFocus = false;
 
+  /// Whether the next focus gain should not reopen the popup.
+  ///
+  /// A selection that closes the popup can run consumer logic which pushes a
+  /// route, such as a loader dialog. Dismissing that route restores focus to
+  /// the field, and `openOnFocus` would otherwise reopen the popup the
+  /// selection just closed. Explicit interactions clear this flag.
+  bool _suppressOpenOnFocus = false;
+
   /// Measured field width used as popup-width fallback.
   double? _fieldWidth;
 
@@ -663,10 +671,12 @@ class _AutocompleteFieldViewState<T> extends State<AutocompleteFieldView<T>>
       if (_shouldLoadAsyncOnFocus) {
         _requestAsyncOptions(immediate: true);
       }
-      if (_config.behaviorConfig.openOnFocus || _pendingOpenOnFocus) {
+      if (_pendingOpenOnFocus ||
+          (_config.behaviorConfig.openOnFocus && !_suppressOpenOnFocus)) {
         _syncOverlayVisibility(forceOpen: true);
       }
       _pendingOpenOnFocus = false;
+      _suppressOpenOnFocus = false;
     } else {
       _pendingOpenOnFocus = false;
       _suppressSelectedLabelQuery = false;
@@ -684,6 +694,7 @@ class _AutocompleteFieldViewState<T> extends State<AutocompleteFieldView<T>>
       return;
     }
     _suppressSelectedLabelQuery = false;
+    _suppressOpenOnFocus = false;
     if (_config.isAsync) {
       _requestAsyncOptions();
     }
@@ -696,6 +707,7 @@ class _AutocompleteFieldViewState<T> extends State<AutocompleteFieldView<T>>
     if (!_canMutateValue) {
       return;
     }
+    _suppressOpenOnFocus = false;
     final hadFocus = _focusNode.hasFocus;
     if (!hadFocus && _canRequestFocus) {
       _pendingOpenOnFocus = true;
@@ -721,6 +733,7 @@ class _AutocompleteFieldViewState<T> extends State<AutocompleteFieldView<T>>
     if (!_canMutateValue) {
       return;
     }
+    _suppressOpenOnFocus = false;
     if (_config.isMultiple) {
       setState(() {
         _selectedValues = <T>[];
@@ -839,9 +852,26 @@ class _AutocompleteFieldViewState<T> extends State<AutocompleteFieldView<T>>
         }
       });
       _config.onChanged?.call(option);
+      if (_config.behaviorConfig.clearSelectionOnSelect) {
+        _resetTransientSelection();
+      }
     }
 
     _afterSelection();
+  }
+
+  /// Drops a reported single selection so the field returns to an empty state.
+  ///
+  /// Side effects:
+  /// - clears local selected state and input text;
+  /// - resets hosting form state without emitting another selection event.
+  void _resetTransientSelection() {
+    setState(() {
+      _selectedValue = null;
+      _suppressSelectedLabelQuery = false;
+      _controller.clear();
+    });
+    _config.resetFormValue?.call();
   }
 
   /// Handles keyboard submit actions from the internal text field.
@@ -881,7 +911,8 @@ class _AutocompleteFieldViewState<T> extends State<AutocompleteFieldView<T>>
     }
 
     _selectOption(created);
-    if (creatable.clearInputOnCreate) {
+    if (creatable.clearInputOnCreate ||
+        _config.behaviorConfig.clearSelectionOnSelect) {
       _controller.clear();
     } else if (!_config.isMultiple) {
       _controller.text = _config.getOptionLabel(created);
@@ -894,6 +925,7 @@ class _AutocompleteFieldViewState<T> extends State<AutocompleteFieldView<T>>
     final shouldClose = _config.behaviorConfig.closeOnSelect &&
         !_config.behaviorConfig.disableCloseOnSelect;
     if (shouldClose) {
+      _suppressOpenOnFocus = true;
       _closePopup();
     } else {
       _openPopup();
@@ -1411,6 +1443,7 @@ class _AutocompleteFieldViewState<T> extends State<AutocompleteFieldView<T>>
     if (!_canMutateValue) {
       return;
     }
+    _suppressOpenOnFocus = false;
     final hadFocus = _focusNode.hasFocus;
     if (!hadFocus) {
       _pendingOpenOnFocus = true;

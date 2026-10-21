@@ -1,3 +1,9 @@
+## 0.0.13
+
+* Added `AutocompleteBehaviorConfig.clearSelectionOnSelect` for transient pickers: single-select fields report each pick through `onChanged` and then return to an empty state, discarding the selected value, the input text, and the hosting form value without emitting an extra `null` notification.
+* Fixed the popup reopening after a selection when the selection callback pushes a route, such as a loader dialog. Dismissing that route restores focus to the field, which previously re-triggered `openOnFocus` for a popup the selection had already closed. Only that first restored focus is ignored; taps, typing, dropdown-button presses, and clearing still open the popup, and `closeOnSelect: false` still keeps it open.
+* Added regression coverage for transient selection across synchronous, async, creatable, and form flows, including dialog round-trips that restore field focus, and refreshed docs/example metadata for `0.0.13`.
+
 ## 0.0.12
 
 * Creatable fields now create the typed value when the input is submitted from the keyboard action button (`Ok`/`Done`), reusing the same flow as tapping the create row instead of requiring a tap. Opt out with the new `AutocompleteCreatableConfig.createOnSubmit: false`.
