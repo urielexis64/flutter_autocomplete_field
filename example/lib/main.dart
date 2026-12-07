@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_autocomplete/flutter_autocomplete.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   runApp(const ExampleApp());

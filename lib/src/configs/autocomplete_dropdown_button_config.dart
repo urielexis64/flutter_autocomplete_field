@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Configures the dropdown indicator shown by the field.
 class AutocompleteDropdownButtonConfig {

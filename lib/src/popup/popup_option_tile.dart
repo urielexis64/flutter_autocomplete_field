@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../configs/autocomplete_selection_config.dart';
 import '../enums/autocomplete_highlight_match_scope.dart';
