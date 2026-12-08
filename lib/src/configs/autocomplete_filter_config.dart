@@ -28,7 +28,8 @@ class AutocompleteFilterConfig<T> {
     List<T> options,
     String query,
     AutocompleteOptionLabel<T> stringify,
-  )? filterOptions;
+  )?
+  filterOptions;
 
   /// Whether text comparisons ignore accent marks.
   final bool ignoreAccents;

@@ -48,10 +48,7 @@ import 'autocomplete_field_view.dart';
 /// `onSaved`, and `autovalidateMode`.
 class AutocompleteField<T> extends StatelessWidget {
   /// Internal constructor used by mode-specific public factories.
-  const AutocompleteField._({
-    required AutocompleteFieldConfiguration<T> configuration,
-    super.key,
-  }) : _configuration = configuration;
+  const AutocompleteField._({required this._configuration, super.key});
 
   /// Normalized field configuration consumed by [AutocompleteFieldView].
   final AutocompleteFieldConfiguration<T> _configuration;
@@ -174,9 +171,9 @@ class AutocompleteField<T> extends StatelessWidget {
     AutocompleteGroupingConfig<T>? groupingConfig,
     AutocompleteBehaviorConfig behaviorConfig =
         const AutocompleteBehaviorConfig(
-      closeOnSelect: false,
-      clearInputOnSelect: true,
-    ),
+          closeOnSelect: false,
+          clearInputOnSelect: true,
+        ),
     AutocompleteFilterConfig<T>? filterConfig,
     AutocompleteRenderingConfig<T>? renderingConfig,
     AutocompletePopupConfig popupConfig = const AutocompletePopupConfig(),
@@ -350,9 +347,9 @@ class AutocompleteField<T> extends StatelessWidget {
     AutocompleteGroupingConfig<T>? groupingConfig,
     AutocompleteBehaviorConfig behaviorConfig =
         const AutocompleteBehaviorConfig(
-      closeOnSelect: false,
-      clearInputOnSelect: true,
-    ),
+          closeOnSelect: false,
+          clearInputOnSelect: true,
+        ),
     AutocompleteFilterConfig<T>? filterConfig,
     AutocompleteRenderingConfig<T>? renderingConfig,
     AutocompletePopupConfig popupConfig = const AutocompletePopupConfig(),
@@ -421,9 +418,7 @@ class AutocompleteField<T> extends StatelessWidget {
           configuration: _configuration,
         );
       }
-      return _MultipleAutocompleteFormField<T>(
-        configuration: _configuration,
-      );
+      return _MultipleAutocompleteFormField<T>(configuration: _configuration);
     }
 
     if (_configuration.isAsync) {
@@ -656,7 +651,8 @@ class _AsyncSingleAutocompleteFormFieldState<T>
 
   @override
   void didUpdateWidget(
-      covariant _AsyncSingleAutocompleteFormField<T> oldWidget) {
+    covariant _AsyncSingleAutocompleteFormField<T> oldWidget,
+  ) {
     super.didUpdateWidget(oldWidget);
     final previous = oldWidget.configuration.value;
     final current = widget.configuration.value;

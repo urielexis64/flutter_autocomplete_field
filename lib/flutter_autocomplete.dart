@@ -6,6 +6,11 @@
 /// ```dart
 /// import 'package:flutter_autocomplete/flutter_autocomplete.dart';
 /// ```
+///
+/// The fields are built with `package:material_ui`: host them in its
+/// `MaterialApp` and pass its `InputDecoration`. Under a `MaterialApp` from the
+/// deprecated `package:flutter/material.dart`, they throw "No Material widget
+/// found".
 library;
 
 export 'src/configs/autocomplete_async_config.dart';

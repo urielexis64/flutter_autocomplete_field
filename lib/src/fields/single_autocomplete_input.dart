@@ -80,17 +80,18 @@ class SingleAutocompleteInput<T> extends StatelessWidget {
 
   /// Optional selected-value adornment rendered at the start of the text field.
   final Widget Function(BuildContext context, T value, String label)?
-      startAdornmentBuilder;
+  startAdornmentBuilder;
 
   /// Optional custom selected-value builder used when unfocused.
   final Widget Function(BuildContext context, T value, String label)?
-      selectedItemBuilder;
+  selectedItemBuilder;
 
   bool get _canRequestFocus => enabled && !readOnly;
 
   @override
   Widget build(BuildContext context) {
-    final startAdornment = selectedValue != null &&
+    final startAdornment =
+        selectedValue != null &&
             selectedLabel != null &&
             startAdornmentBuilder != null
         ? startAdornmentBuilder!.call(
@@ -103,7 +104,8 @@ class SingleAutocompleteInput<T> extends StatelessWidget {
       mergeAutocompletePrefix(decoration, startAdornment),
       suffixIcon,
     );
-    final hasCustomSelection = selectedValue != null &&
+    final hasCustomSelection =
+        selectedValue != null &&
         selectedLabel != null &&
         !focusNode.hasFocus &&
         selectedItemBuilder != null;

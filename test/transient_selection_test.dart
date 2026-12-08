@@ -31,8 +31,10 @@ void main() {
     await selectPopupOption(tester, 'Apple');
 
     expect(reported, const ['Apple']);
-    expect(tester.widget<TextField>(find.byType(TextField)).controller?.text,
-        isEmpty);
+    expect(
+      tester.widget<TextField>(find.byType(TextField)).controller?.text,
+      isEmpty,
+    );
     expect(findPopupSurface(), findsNothing);
   });
 
@@ -61,8 +63,10 @@ void main() {
     await selectPopupOption(tester, 'Apple');
 
     expect(reported, const ['Apple']);
-    expect(tester.widget<TextField>(find.byType(TextField)).controller?.text,
-        isEmpty);
+    expect(
+      tester.widget<TextField>(find.byType(TextField)).controller?.text,
+      isEmpty,
+    );
     expect(findPopupSurface(), findsNothing);
   });
 
@@ -170,8 +174,10 @@ void main() {
     await submitAutocompleteInput(tester);
 
     expect(reported, const ['Mango']);
-    expect(tester.widget<TextField>(find.byType(TextField)).controller?.text,
-        isEmpty);
+    expect(
+      tester.widget<TextField>(find.byType(TextField)).controller?.text,
+      isEmpty,
+    );
   });
 
   group('selection that closes the popup and takes focus away', () {

@@ -1,3 +1,13 @@
+## 0.1.0
+
+This release breaks apps on Flutter versions before 3.50 and apps that still use `package:flutter/material.dart`. See [BREAKING_CHANGES.md](https://github.com/urielexis64/flutter_autocomplete_field/blob/main/BREAKING_CHANGES.md) and the [migration guide](https://github.com/urielexis64/flutter_autocomplete_field/blob/main/MIGRATION.md).
+
+* **Breaking:** Requires Flutter 3.50.0 or later and Dart 3.14.0 or later. Apps on older Flutter versions can stay on `0.0.13`.
+* **Breaking:** The fields are built with the standalone [`material_ui`](https://pub.dev/packages/material_ui) package instead of `package:flutter/material.dart`, which Flutter 3.50 deprecates. The `decoration` parameter of every constructor now takes `material_ui`'s `InputDecoration`, and the fields must be hosted in a `material_ui` app: under a `package:flutter/material.dart` `MaterialApp` they throw "No Material widget found".
+* Added a dependency on `material_ui: ^1.12.0`, which brings in `cupertino_ui`, `flutter_localizations`, and `intl`.
+* Constructors, parameters, configuration classes, and selection, filtering, and async behavior are otherwise unchanged.
+* Added a migration guide and a breaking-changes reference, and refreshed docs/example metadata for `0.1.0`.
+
 ## 0.0.13
 
 * Added `AutocompleteBehaviorConfig.clearSelectionOnSelect` for transient pickers: single-select fields report each pick through `onChanged` and then return to an empty state, discarding the selected value, the input text, and the hosting form value without emitting an extra `null` notification.

@@ -17,9 +17,9 @@ class AutocompleteBehaviorConfig {
     this.showOptionsOnEmptyInput = true,
     this.toggleSelectionOnTap = true,
   }) : assert(
-          !(disableCloseOnSelect && closeOnSelect),
-          'disableCloseOnSelect and closeOnSelect cannot both be true.',
-        );
+         !(disableCloseOnSelect && closeOnSelect),
+         'disableCloseOnSelect and closeOnSelect cannot both be true.',
+       );
 
   /// Opens the popup when the field receives focus.
   final bool openOnFocus;

@@ -50,11 +50,12 @@ class AutocompleteCreatableConfig<T> {
     String input,
     T option,
     String Function(T option) getOptionLabel,
-  )? optionMatchesInput;
+  )?
+  optionMatchesInput;
 
   /// Optional custom UI for the create row.
   final Widget Function(BuildContext context, String input)?
-      createOptionBuilder;
+  createOptionBuilder;
 
   /// Clears the query input after creating and selecting a new value.
   final bool clearInputOnCreate;

@@ -337,7 +337,9 @@ class _AutocompleteFieldViewState<T> extends State<AutocompleteFieldView<T>>
                               ),
                         onCreateTap: _handleCreateOption,
                         createOptionBuilder: widget
-                            .configuration.creatableConfig?.createOptionBuilder,
+                            .configuration
+                            .creatableConfig
+                            ?.createOptionBuilder,
                         onReachedListEnd: _paginationConfig != null
                             ? _handlePopupReachedEnd
                             : null,
@@ -425,8 +427,8 @@ class _AutocompleteFieldViewState<T> extends State<AutocompleteFieldView<T>>
       return null;
     }
     final route = ModalRoute.of(context);
-    final navigatorState =
-        context.findRootAncestorStateOfType<NavigatorState>();
+    final navigatorState = context
+        .findRootAncestorStateOfType<NavigatorState>();
     final scopeAnchor = route ?? navigatorState;
     if (scopeAnchor == null) {
       return null;
@@ -573,10 +575,10 @@ class _AutocompleteFieldViewState<T> extends State<AutocompleteFieldView<T>>
       optionsBuilderOverride: pagination == null
           ? null
           : (query) => pagination.optionsPageBuilder(
-                query,
-                pagination.initialPage,
-                pagination.pageSize,
-              ),
+              query,
+              pagination.initialPage,
+              pagination.pageSize,
+            ),
       onUpdate: (update) {
         if (!mounted) {
           return;
@@ -784,7 +786,8 @@ class _AutocompleteFieldViewState<T> extends State<AutocompleteFieldView<T>>
     }
 
     final meetsMinimum = query.length >= asyncConfig.minQueryLength;
-    final allowEmptyQueryLoad = query.isEmpty &&
+    final allowEmptyQueryLoad =
+        query.isEmpty &&
         (asyncConfig.searchOnEmptyQuery ||
             (immediate && asyncConfig.loadOnFocus));
     if (!meetsMinimum && !allowEmptyQueryLoad) {
@@ -922,7 +925,8 @@ class _AutocompleteFieldViewState<T> extends State<AutocompleteFieldView<T>>
 
   /// Applies post-selection focus/open behavior.
   void _afterSelection() {
-    final shouldClose = _config.behaviorConfig.closeOnSelect &&
+    final shouldClose =
+        _config.behaviorConfig.closeOnSelect &&
         !_config.behaviorConfig.disableCloseOnSelect;
     if (shouldClose) {
       _suppressOpenOnFocus = true;
@@ -1017,7 +1021,8 @@ class _AutocompleteFieldViewState<T> extends State<AutocompleteFieldView<T>>
       _closePopup();
       return;
     }
-    final shouldOpen = (forceOpen || _focusNode.hasFocus) &&
+    final shouldOpen =
+        (forceOpen || _focusNode.hasFocus) &&
         (_isLoading ||
             _isLoadingMore ||
             _visibleOptions.isNotEmpty ||
@@ -1051,7 +1056,8 @@ class _AutocompleteFieldViewState<T> extends State<AutocompleteFieldView<T>>
     final asyncConfig = _config.asyncConfig!;
     final normalizedQuery = _normalizeAsyncQuery(query);
     final meetsMinimum = normalizedQuery.length >= asyncConfig.minQueryLength;
-    final allowEmptyQueryLoad = normalizedQuery.isEmpty &&
+    final allowEmptyQueryLoad =
+        normalizedQuery.isEmpty &&
         (asyncConfig.searchOnEmptyQuery || asyncConfig.loadOnFocus);
     if (meetsMinimum || allowEmptyQueryLoad) {
       return true;
@@ -1249,9 +1255,8 @@ class _AutocompleteFieldViewState<T> extends State<AutocompleteFieldView<T>>
       return null;
     }
 
-    final overlayRenderObject = Overlay.of(
-      overlayContext,
-    ).context.findRenderObject();
+    final overlayRenderObject = Overlay.of(overlayContext).context
+        .findRenderObject();
     final fieldRenderObject = fieldContext.findRenderObject();
     if (overlayRenderObject is! RenderBox || fieldRenderObject is! RenderBox) {
       return null;
@@ -1272,9 +1277,8 @@ class _AutocompleteFieldViewState<T> extends State<AutocompleteFieldView<T>>
     required Rect targetRect,
     required double? configuredWidth,
   }) {
-    final overlayRenderObject = Overlay.of(
-      overlayContext,
-    ).context.findRenderObject();
+    final overlayRenderObject = Overlay.of(overlayContext).context
+        .findRenderObject();
     if (overlayRenderObject is! RenderBox) {
       return null;
     }
@@ -1284,14 +1288,16 @@ class _AutocompleteFieldViewState<T> extends State<AutocompleteFieldView<T>>
     final devicePixelRatio = view.devicePixelRatio;
     const viewportMargin = 4.0;
     final safeTop = (view.padding.top / devicePixelRatio) + viewportMargin;
-    final safeBottom = overlayHeight -
+    final safeBottom =
+        overlayHeight -
         (view.viewInsets.bottom / devicePixelRatio) -
         viewportMargin;
     if (safeBottom <= safeTop) {
       return null;
     }
 
-    final popupWidth = configuredWidth ??
+    final popupWidth =
+        configuredWidth ??
         targetRect.width.clamp(0, overlayRenderObject.size.width).toDouble();
     final maxAllowedWidth =
         (overlayRenderObject.size.width - (viewportMargin * 2))
@@ -1309,10 +1315,11 @@ class _AutocompleteFieldViewState<T> extends State<AutocompleteFieldView<T>>
     final availableBelow = (safeBottom - belowStart).clamp(0, double.infinity);
     final availableAbove = (aboveEnd - safeTop).clamp(0, double.infinity);
 
-    final prefersBelow = availableBelow >= requestedMaxHeight ||
+    final prefersBelow =
+        availableBelow >= requestedMaxHeight ||
         availableBelow >= availableAbove;
-    final availableOnSide =
-        (prefersBelow ? availableBelow : availableAbove).toDouble();
+    final availableOnSide = (prefersBelow ? availableBelow : availableAbove)
+        .toDouble();
     final maxHeight = requestedMaxHeight.clamp(0, availableOnSide).toDouble();
     if (maxHeight <= 0) {
       return null;

@@ -27,18 +27,19 @@ class AutocompleteRenderingConfig<T> {
   final Widget Function(
     BuildContext context,
     AutocompleteOptionState<T> option,
-  )? optionBuilder;
+  )?
+  optionBuilder;
 
   /// Custom start adornment for single-select fields with a selected value.
   ///
   /// Unlike [selectedItemBuilder], this keeps the underlying [TextField]
   /// mounted while adding a selected-value widget at the start of the input.
   final Widget Function(BuildContext context, T value, String label)?
-      startAdornmentBuilder;
+  startAdornmentBuilder;
 
   /// Custom builder for single-select displayed value when not focused.
   final Widget Function(BuildContext context, T value, String label)?
-      selectedItemBuilder;
+  selectedItemBuilder;
 
   /// Custom builder for selected chips in multiple mode.
   ///
@@ -46,14 +47,16 @@ class AutocompleteRenderingConfig<T> {
   final List<Widget> Function(
     BuildContext context,
     List<AutocompleteChipState<T>> items,
-  )? selectedItemsBuilder;
+  )?
+  selectedItemsBuilder;
 
   /// Optional wrapper for grouped content sections.
   final Widget Function(
     BuildContext context,
     String group,
     List<Widget> options,
-  )? groupBuilder;
+  )?
+  groupBuilder;
 
   /// Custom loading-state widget for async mode.
   final Widget Function(BuildContext context, String query)? loadingBuilder;

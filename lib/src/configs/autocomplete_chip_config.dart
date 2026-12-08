@@ -22,14 +22,14 @@ class AutocompleteChipConfig<T> {
     this.deleteIcon,
     this.spacing = 8,
     this.runSpacing = 8,
-  })  : assert(limitTags == null || limitTags >= 0),
-        assert(maxInputAreaHeight == null || maxInputAreaHeight > 0);
+  }) : assert(limitTags == null || limitTags >= 0),
+       assert(maxInputAreaHeight == null || maxInputAreaHeight > 0);
 
   /// Custom builder for individual selected chips.
   ///
   /// When null, a default [InputChip] is used.
   final Widget Function(BuildContext context, AutocompleteChipState<T> chip)?
-      chipBuilder;
+  chipBuilder;
 
   /// Values that cannot be removed from the selection.
   ///
@@ -59,7 +59,7 @@ class AutocompleteChipConfig<T> {
   ///
   /// Receives the number of hidden items.
   final Widget Function(BuildContext context, int hiddenCount)?
-      hiddenCountChipBuilder;
+  hiddenCountChipBuilder;
 
   /// Maximum height for chip + input area before internal scrolling is used.
   ///

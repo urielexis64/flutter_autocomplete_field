@@ -79,8 +79,9 @@ void main() {
     );
   });
 
-  testWidgets('horizontal chip layout can be enabled by config',
-      (tester) async {
+  testWidgets('horizontal chip layout can be enabled by config', (
+    tester,
+  ) async {
     await tester.pumpWidget(
       buildTestApp(
         AutocompleteField<String>.multiple(
@@ -126,21 +127,33 @@ void main() {
           widget is InputDecorator && widget.decoration.labelText == 'Tags',
     );
     expect(
-        find.descendant(of: field, matching: find.text('+2')), findsOneWidget);
+      find.descendant(of: field, matching: find.text('+2')),
+      findsOneWidget,
+    );
     expect(
-        find.descendant(of: field, matching: find.text('Gamma')), findsNothing);
+      find.descendant(of: field, matching: find.text('Gamma')),
+      findsNothing,
+    );
     expect(
-        find.descendant(of: field, matching: find.text('Delta')), findsNothing);
+      find.descendant(of: field, matching: find.text('Delta')),
+      findsNothing,
+    );
 
     await tester.tap(find.byType(TextField));
     await tester.pumpAndSettle();
 
     expect(
-        find.descendant(of: field, matching: find.text('+2')), findsOneWidget);
+      find.descendant(of: field, matching: find.text('+2')),
+      findsOneWidget,
+    );
     expect(
-        find.descendant(of: field, matching: find.text('Gamma')), findsNothing);
+      find.descendant(of: field, matching: find.text('Gamma')),
+      findsNothing,
+    );
     expect(
-        find.descendant(of: field, matching: find.text('Delta')), findsNothing);
+      find.descendant(of: field, matching: find.text('Delta')),
+      findsNothing,
+    );
   });
 
   testWidgets(

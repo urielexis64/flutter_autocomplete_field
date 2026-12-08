@@ -143,8 +143,7 @@ class _ExampleHomePageState extends State<ExampleHomePage> {
           ),
           _SectionCard(
             title: '3) Multiple chips (fixed values, limits, custom layout)',
-            subtitle:
-                'Shows chip behavior options for forms, filters, and tag pickers.',
+            subtitle: 'Shows chip behavior options for forms, filters, and tag pickers.',
             child: AutocompleteField<String>.multiple(
               options: _fruits,
               values: _multipleFruits,
@@ -165,8 +164,7 @@ class _ExampleHomePageState extends State<ExampleHomePage> {
           ),
           _SectionCard(
             title: '4) Creatable multiple tags',
-            subtitle:
-                'Users can create values not present in the original list by tapping the create row or pressing the keyboard Ok button, keep the popup open between picks, and customize popup row backgrounds.',
+            subtitle: 'Users can create values not present in the original list by tapping the create row or pressing the keyboard Ok button, keep the popup open between picks, and customize popup row backgrounds.',
             child: AutocompleteField<String>.multiple(
               options: const ['critical', 'feature', 'bug', 'blocked'],
               values: _tagValues,
@@ -186,8 +184,7 @@ class _ExampleHomePageState extends State<ExampleHomePage> {
               ),
               decoration: const InputDecoration(
                 labelText: 'Issue tags',
-                helperText:
-                    'Type a new tag and press Ok on the keyboard, or tap the create row.',
+                helperText: 'Type a new tag and press Ok on the keyboard, or tap the create row.',
                 border: OutlineInputBorder(),
               ),
             ),
@@ -258,8 +255,7 @@ class _ExampleHomePageState extends State<ExampleHomePage> {
           ),
           _SectionCard(
             title: '7) Async combobox (load once, then local filtering)',
-            subtitle:
-                'Loads options when focused, then does not re-hit backend on input changes.',
+            subtitle: 'Loads options when focused, then does not re-hit backend on input changes.',
             child: AutocompleteField<String>.async(
               asyncConfig: AutocompleteAsyncConfig<String>(
                 optionsBuilder: _loadAllCitiesOnce,
@@ -383,8 +379,7 @@ class _ExampleHomePageState extends State<ExampleHomePage> {
           ),
           _SectionCard(
             title: '10) External patching for async fields',
-            subtitle:
-                'Patch async single and async multiple values from parent state without changing widget keys.',
+            subtitle: 'Patch async single and async multiple values from parent state without changing widget keys.',
             child: Column(
               children: [
                 AutocompleteField<String>.async(
@@ -445,8 +440,7 @@ class _ExampleHomePageState extends State<ExampleHomePage> {
                   ),
                   decoration: const InputDecoration(
                     labelText: 'Patched async multiple',
-                    helperText:
-                        'Select items, then patch or clear them externally with the same list instance.',
+                    helperText: 'Select items, then patch or clear them externally with the same list instance.',
                     border: OutlineInputBorder(),
                   ),
                 ),
@@ -474,8 +468,7 @@ class _ExampleHomePageState extends State<ExampleHomePage> {
           ),
           _SectionCard(
             title: '11) Interaction states (enabled vs readOnly)',
-            subtitle:
-                'Use disabled fields for blocked form interaction, or read-only fields to keep values visible without allowing edits.',
+            subtitle: 'Use disabled fields for blocked form interaction, or read-only fields to keep values visible without allowing edits.',
             child: Column(
               children: [
                 AutocompleteField<String>.single(
@@ -484,8 +477,7 @@ class _ExampleHomePageState extends State<ExampleHomePage> {
                   getOptionLabel: (option) => option,
                   decoration: const InputDecoration(
                     labelText: 'Disabled field',
-                    helperText:
-                        'Disabled fields do not open the popup or participate like active inputs.',
+                    helperText: 'Disabled fields do not open the popup or participate like active inputs.',
                     border: OutlineInputBorder(),
                   ),
                 ),
@@ -497,8 +489,7 @@ class _ExampleHomePageState extends State<ExampleHomePage> {
                   getOptionLabel: (option) => option,
                   decoration: const InputDecoration(
                     labelText: 'Read-only field',
-                    helperText:
-                        'Read-only keeps enabled styling but prevents selection, clearing, and chip removal.',
+                    helperText: 'Read-only keeps enabled styling but prevents selection, clearing, and chip removal.',
                     border: OutlineInputBorder(),
                   ),
                 ),
@@ -507,8 +498,7 @@ class _ExampleHomePageState extends State<ExampleHomePage> {
           ),
           _SectionCard(
             title: '12) Selected-value start adornment',
-            subtitle:
-                'Render a leading widget for the selected value while keeping the underlying text field mounted for focus and async loading flows.',
+            subtitle: 'Render a leading widget for the selected value while keeping the underlying text field mounted for focus and async loading flows.',
             child: AutocompleteField<String>.async(
               asyncConfig: AutocompleteAsyncConfig<String>(
                 optionsBuilder: _loadAllFruitsOnce,
@@ -535,16 +525,14 @@ class _ExampleHomePageState extends State<ExampleHomePage> {
               ),
               decoration: const InputDecoration(
                 labelText: 'Tagged async single',
-                helperText:
-                    'The selected value stays rendered as a leading chip while the text field still handles focus and popup loading.',
+                helperText: 'The selected value stays rendered as a leading chip while the text field still handles focus and popup loading.',
                 border: OutlineInputBorder(),
               ),
             ),
           ),
           _SectionCard(
             title: '13) Custom text style',
-            subtitle:
-                'Use textStyle for per-field input text styling without changing the surrounding theme.',
+            subtitle: 'Use textStyle for per-field input text styling without changing the surrounding theme.',
             child: AutocompleteField<String>.single(
               options: _fruits,
               value: _styledFruit,
@@ -557,16 +545,14 @@ class _ExampleHomePageState extends State<ExampleHomePage> {
               ),
               decoration: const InputDecoration(
                 labelText: 'Styled single field',
-                helperText:
-                    'This styles only the field text, without a local Theme wrapper.',
+                helperText: 'This styles only the field text, without a local Theme wrapper.',
                 border: OutlineInputBorder(),
               ),
             ),
           ),
           _SectionCard(
             title: '14) Transient picker (selection is not retained)',
-            subtitle:
-                'Search asynchronously, act on the pick in onChanged, then the field clears itself and the popup closes, ready for the next search.',
+            subtitle: 'Search asynchronously, act on the pick in onChanged, then the field clears itself and the popup closes, ready for the next search.',
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [

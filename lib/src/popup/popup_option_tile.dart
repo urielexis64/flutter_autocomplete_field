@@ -34,7 +34,8 @@ class PopupOptionTile<T> extends StatelessWidget {
   final Widget Function(
     BuildContext context,
     AutocompleteOptionState<T> option,
-  )? builder;
+  )?
+  builder;
 
   /// Selection rendering config used by the default tile.
   final AutocompleteSelectionConfig<T> selectionConfig;
@@ -63,16 +64,17 @@ class PopupOptionTile<T> extends StatelessWidget {
     final background = state.isHighlighted
         ? theme.colorScheme.surfaceContainerHighest
         : state.isSelected
-            ? selectionConfig.selectedBackgroundColor ??
-                theme.colorScheme.secondaryContainer
-            : selectionConfig.unselectedBackgroundColor ?? Colors.transparent;
+        ? selectionConfig.selectedBackgroundColor ??
+              theme.colorScheme.secondaryContainer
+        : selectionConfig.unselectedBackgroundColor ?? Colors.transparent;
 
     return Material(
       color: background,
       child: InkWell(
         key: tileKey,
         onTap: state.isDisabled ? null : onTap,
-        child: builder?.call(context, state) ??
+        child:
+            builder?.call(context, state) ??
             _DefaultOptionTile(
               state: state,
               selectionConfig: selectionConfig,
@@ -129,13 +131,15 @@ class _DefaultOptionTile<T> extends StatelessWidget {
         : textStyle;
     final leftPadding = isGrouping ? 24.0 : 16.0;
     return Padding(
-      padding:
-          EdgeInsets.only(left: leftPadding, right: 16, top: 14, bottom: 14),
+      padding: EdgeInsets.only(
+        left: leftPadding,
+        right: 16,
+        top: 14,
+        bottom: 14,
+      ),
       child: Row(
         children: [
-          Expanded(
-            child: _buildLabel(context, effectiveTextStyle),
-          ),
+          Expanded(child: _buildLabel(context, effectiveTextStyle)),
           if (state.isSelected && selectionConfig.showSelectionIndicator)
             selectionConfig.selectionIndicatorBuilder?.call(context, state) ??
                 const Icon(Icons.check, size: 18),
@@ -175,7 +179,8 @@ class _DefaultOptionTile<T> extends StatelessWidget {
       return <TextSpan>[TextSpan(text: label, style: baseStyle)];
     }
 
-    final highlightStyle = highlightedMatchTextStyle ??
+    final highlightStyle =
+        highlightedMatchTextStyle ??
         baseStyle?.copyWith(
           fontWeight: FontWeight.w600,
           color: Theme.of(context).colorScheme.primary,
@@ -191,9 +196,7 @@ class _DefaultOptionTile<T> extends StatelessWidget {
     while (start < label.length) {
       final matchIndex = source.indexOf(target, start);
       if (matchIndex < 0) {
-        spans.add(
-          TextSpan(text: label.substring(start), style: baseStyle),
-        );
+        spans.add(TextSpan(text: label.substring(start), style: baseStyle));
         break;
       }
 
@@ -206,8 +209,8 @@ class _DefaultOptionTile<T> extends StatelessWidget {
       final matchEnd = matchIndex + target.length;
       final shouldHighlight =
           highlightMatchScope == AutocompleteHighlightMatchScope.allOccurrences
-              ? true
-              : highlightedCount == 0;
+          ? true
+          : highlightedCount == 0;
       spans.add(
         TextSpan(
           text: label.substring(matchIndex, matchEnd),

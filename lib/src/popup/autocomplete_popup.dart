@@ -100,7 +100,7 @@ class AutocompletePopup<T> extends StatelessWidget {
 
   /// Optional custom builder for the creatable option row.
   final Widget Function(BuildContext context, String input)?
-      createOptionBuilder;
+  createOptionBuilder;
 
   /// Callback fired when popup scrolling reaches near the bottom.
   final VoidCallback? onReachedListEnd;
@@ -143,7 +143,8 @@ class AutocompletePopup<T> extends StatelessWidget {
       color: popupConfig.backgroundColor,
       child: DecoratedBox(
         decoration: BoxDecoration(
-          color: popupConfig.backgroundColor ??
+          color:
+              popupConfig.backgroundColor ??
               Theme.of(context).colorScheme.surface,
           borderRadius: popupConfig.borderRadius,
         ),
@@ -161,7 +162,8 @@ class AutocompletePopup<T> extends StatelessWidget {
       height: popupConfig.emptyStateHeight,
       child: Padding(
         padding: popupConfig.padding,
-        child: renderingConfig?.loadingBuilder?.call(context, query) ??
+        child:
+            renderingConfig?.loadingBuilder?.call(context, query) ??
             const Center(child: CircularProgressIndicator.adaptive()),
       ),
     );
@@ -174,7 +176,8 @@ class AutocompletePopup<T> extends StatelessWidget {
         height: popupConfig.emptyStateHeight,
         child: Padding(
           padding: popupConfig.padding,
-          child: renderingConfig?.emptyBuilder?.call(context, query) ??
+          child:
+              renderingConfig?.emptyBuilder?.call(context, query) ??
               Center(
                 child: Text(
                   'No options',
@@ -220,7 +223,8 @@ class AutocompletePopup<T> extends StatelessWidget {
       ...contentSlivers,
       if (isLoadingMore)
         SliverToBoxAdapter(
-          child: loadingMoreBuilder?.call(context) ??
+          child:
+              loadingMoreBuilder?.call(context) ??
               const Padding(
                 padding: EdgeInsets.symmetric(vertical: 12),
                 child: Center(
@@ -246,10 +250,7 @@ class AutocompletePopup<T> extends StatelessWidget {
 
     return slivers
         .map(
-          (sliver) => SliverPadding(
-            padding: horizontalPadding,
-            sliver: sliver,
-          ),
+          (sliver) => SliverPadding(padding: horizontalPadding, sliver: sliver),
         )
         .toList(growable: false);
   }
@@ -315,8 +316,9 @@ class AutocompletePopup<T> extends StatelessWidget {
             isGrouping: groupingConfig?.groupBy != null,
             onTap: onCreateTap,
             selectionConfig: const AutocompleteSelectionConfig<String>(),
-            tileKey:
-                ValueKey<String>('autocomplete-create-option-$createInput'),
+            tileKey: ValueKey<String>(
+              'autocomplete-create-option-$createInput',
+            ),
             builder: (context, state) =>
                 createOptionBuilder?.call(context, state.option) ??
                 Padding(
@@ -353,7 +355,8 @@ class AutocompletePopup<T> extends StatelessWidget {
     final optionWidgets = group.options
         .map((option) => _buildOption(context, option))
         .toList(growable: false);
-    final section = renderingConfig?.groupBuilder?.call(
+    final section =
+        renderingConfig?.groupBuilder?.call(
           context,
           group.name,
           optionWidgets,
@@ -413,7 +416,7 @@ class AutocompletePopup<T> extends StatelessWidget {
         isDisabled: disabled,
         isHighlighted: highlightedOption != null
             ? identical(option, highlightedOption) ||
-                getOptionLabel(highlightedOption as T) == label
+                  getOptionLabel(highlightedOption as T) == label
             : false,
       ),
       isGrouping: groupingConfig?.groupBy != null,
@@ -424,7 +427,8 @@ class AutocompletePopup<T> extends StatelessWidget {
           renderingConfig?.highlightMatchesInDefaultOption ?? true,
       highlightMatchCaseSensitive:
           renderingConfig?.highlightMatchCaseSensitive ?? false,
-      highlightMatchScope: renderingConfig?.highlightMatchScope ??
+      highlightMatchScope:
+          renderingConfig?.highlightMatchScope ??
           AutocompleteHighlightMatchScope.allOccurrences,
       highlightedMatchTextStyle: renderingConfig?.highlightedMatchTextStyle,
       tileKey: ValueKey<String>('autocomplete-option-$label'),

@@ -35,6 +35,8 @@ class AutocompleteSelectionConfig<T> {
   ///
   /// Receives the full option state for contextual rendering.
   final Widget Function(
-          BuildContext context, AutocompleteOptionState<T> option)?
-      selectionIndicatorBuilder;
+    BuildContext context,
+    AutocompleteOptionState<T> option,
+  )?
+  selectionIndicatorBuilder;
 }

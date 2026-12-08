@@ -9,15 +9,24 @@ Mobile-first autocomplete for Flutter with focused constructors:
 
 The package is built for touch/virtual-keyboard UX, chip-based multiple mode, async loading, creatable options, visual grouping, and popup placement that stays stable through scrolling and viewport changes.
 
+## Requirements
+
+- Flutter 3.50.0 or later, which ships Dart 3.14.0 or later.
+- An app built with [`material_ui`](https://pub.dev/packages/material_ui), the standalone Material library that replaces the deprecated `package:flutter/material.dart`. Host the fields in `material_ui`'s `MaterialApp`, and create their `InputDecoration` from `material_ui`. Under a `package:flutter/material.dart` `MaterialApp`, the fields throw "No Material widget found".
+
+Upgrading from 0.0.x? Follow the [migration guide](https://github.com/urielexis64/flutter_autocomplete_field/blob/main/MIGRATION.md) and see the [breaking changes](https://github.com/urielexis64/flutter_autocomplete_field/blob/main/BREAKING_CHANGES.md). Apps that can't move to Flutter 3.50 and `material_ui` yet can stay on `0.0.13`.
+
 ## Installation
 
 ```yaml
 dependencies:
-  flutter_autocomplete: ^0.0.13
+  flutter_autocomplete: ^0.1.0
+  material_ui: ^1.12.0
 ```
 
 ```dart
 import 'package:flutter_autocomplete/flutter_autocomplete.dart';
+import 'package:material_ui/material_ui.dart';
 ```
 
 ## Quick start
@@ -33,12 +42,13 @@ AutocompleteField<String>.single(
 )
 ```
 
-## What's New In 0.0.13
+## What's New In 0.1.0
 
-- `AutocompleteBehaviorConfig.clearSelectionOnSelect` turns a single-select field into a transient picker: each pick is reported through `onChanged` and the field returns to an empty state instead of displaying the selected label. See section 17 for the full flow.
-- Selecting an option no longer reopens the popup when the selection callback pushes a route, such as a loader dialog, and that route is dismissed.
+- **Breaking:** requires Flutter 3.50.0 or later and Dart 3.14.0 or later.
+- **Breaking:** the fields are built with `material_ui` instead of the deprecated `package:flutter/material.dart`. Host them in a `material_ui` app and pass `material_ui`'s `InputDecoration`.
+- The API and behavior are otherwise unchanged. See the [migration guide](https://github.com/urielexis64/flutter_autocomplete_field/blob/main/MIGRATION.md) for the upgrade steps.
 
-Previously, in `0.0.12`: creatable fields gained submit-driven creation through the keyboard action button, and every constructor gained `textInputAction` and `onSubmitted`.
+Previously, in `0.0.13`: `AutocompleteBehaviorConfig.clearSelectionOnSelect` turned single-select fields into transient pickers (section 17), and selecting an option stopped reopening the popup when the selection callback pushes a route that is later dismissed.
 
 ## Demo
 
@@ -504,7 +514,7 @@ It includes:
 7. Selected-value start adornment examples.
 8. Per-field input text styling examples.
 9. Transient picker that does not retain the selection.
-9. Disabled and read-only interaction state examples.
+10. Disabled and read-only interaction state examples.
 
 ## Accessibility and platform scope
 

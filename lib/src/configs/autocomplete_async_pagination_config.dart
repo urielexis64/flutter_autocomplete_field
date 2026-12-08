@@ -19,15 +19,15 @@ class AutocompleteAsyncPaginationConfig<T> {
     this.loadingMoreBuilder,
     this.endOfListBuilder,
     this.showEndOfListIndicator = false,
-  })  : assert(initialPage >= 0),
-        assert(pageSize > 0),
-        assert(loadMoreTriggerOffset >= 0);
+  }) : assert(initialPage >= 0),
+       assert(pageSize > 0),
+       assert(loadMoreTriggerOffset >= 0);
 
   /// Loads one options page for [query].
   ///
   /// [page] starts from [initialPage] and increments by one for each load.
   final Future<List<T>> Function(String query, int page, int pageSize)
-      optionsPageBuilder;
+  optionsPageBuilder;
 
   /// First page index requested for each new query.
   final int initialPage;

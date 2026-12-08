@@ -129,10 +129,10 @@ class _AutocompleteChipWrapState<T> extends State<AutocompleteChipWrap<T>> {
     final valuesChanged = !listEquals(oldWidget.values, widget.values);
     final chipConfigChanged =
         oldWidget.chipConfig.limitTags != widget.chipConfig.limitTags ||
-            oldWidget.chipConfig.limitTagsWhenFocused !=
-                widget.chipConfig.limitTagsWhenFocused ||
-            oldWidget.chipConfig.showHiddenCountChip !=
-                widget.chipConfig.showHiddenCountChip;
+        oldWidget.chipConfig.limitTagsWhenFocused !=
+            widget.chipConfig.limitTagsWhenFocused ||
+        oldWidget.chipConfig.showHiddenCountChip !=
+            widget.chipConfig.showHiddenCountChip;
     final shouldResetExpansion =
         valuesChanged || chipConfigChanged || !_canCollapseHiddenChips;
     if (shouldResetExpansion && _expandedHiddenChips) {
@@ -227,8 +227,9 @@ class _AutocompleteChipWrapState<T> extends State<AutocompleteChipWrap<T>> {
                 autofocus: widget.autofocus,
                 style: widget.textStyle,
                 decoration: InputDecoration(
-                  hintText:
-                      chips.isNotEmpty ? widget.decoration.hintText : null,
+                  hintText: chips.isNotEmpty
+                      ? widget.decoration.hintText
+                      : null,
                   isCollapsed: true,
                   border: InputBorder.none,
                   contentPadding: EdgeInsets.zero,
@@ -335,8 +336,9 @@ class _AutocompleteChipWrapState<T> extends State<AutocompleteChipWrap<T>> {
         ? chips.take(widget.chipConfig.limitTags!).toList(growable: false)
         : chips;
 
-    final widgets =
-        visible.map((chip) => _buildChip(context, chip)).toList(growable: true);
+    final widgets = visible
+        .map((chip) => _buildChip(context, chip))
+        .toList(growable: true);
 
     if (shouldCollapse && widget.chipConfig.showHiddenCountChip) {
       final hiddenCount = chips.length - visible.length;
@@ -346,7 +348,8 @@ class _AutocompleteChipWrapState<T> extends State<AutocompleteChipWrap<T>> {
           behavior: HitTestBehavior.opaque,
           onTap: _handleHiddenCountChipTap,
           child: AbsorbPointer(
-            child: widget.chipConfig.hiddenCountChipBuilder?.call(
+            child:
+                widget.chipConfig.hiddenCountChipBuilder?.call(
                   context,
                   hiddenCount,
                 ) ??

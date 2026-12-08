@@ -1801,8 +1801,9 @@ Widget _typeToSearchEmptyBuilder(BuildContext context, String query) {
 
 Text _popupOptionLabelText(WidgetTester tester, String label) {
   final tile = find.byKey(ValueKey<String>('autocomplete-option-$label'));
-  final labelTextFinder =
-      find.descendant(of: tile, matching: find.byType(Text)).first;
+  final labelTextFinder = find
+      .descendant(of: tile, matching: find.byType(Text))
+      .first;
   return tester.widget<Text>(labelTextFinder);
 }
 
